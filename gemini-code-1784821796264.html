@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Thi Tiếng Anh Tương Tác - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary-bg-1: #8854C0;
+            --primary-bg-2: #FDCB6E;
+            --primary-bg-3: #00C9A7;
+            --primary-bg-4: #FF7675;
+            --correct-color: #00D26A;
+            --wrong-color: #FF4757;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --text-color: #2D3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', 'Quicksand', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #E84393);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            padding: 20px 10px 60px 10px;
+            color: var(--text-color);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23FFFFFF'%3E%3Cpath d='M20,10 L23,17 L30,20 L23,23 L20,30 L17,23 L10,20 L17,17 Z' /%3E%3Ccircle cx='80' cy='30' r='8' /%3E%3Cpath d='M70,80 C70,75 80,70 85,80 C90,70 100,75 100,80 C100,90 85,98 85,98 C85,98 70,90 70,80 Z' /%3E%3Ccircle cx='30' cy='85' r='5' /%3E%3Cpath d='M100,20 L105,25 L100,30 L95,25 Z' /%3E%3C/g%3E%3C/svg%3E");
+            animation: floatPattern 30s linear infinite;
+        }
+
+        @keyframes floatPattern {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 12px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            margin-bottom: 15px;
+            border: 3px solid #FFF;
+        }
+
+        .author-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #6C5CE7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .alert-box {
+            background: #FFEAA7;
+            border: 3px dashed #FDCB6E;
+            border-radius: 18px;
+            padding: 14px 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.99); }
+            100% { transform: scale(1.01); }
+        }
+
+        .alert-title {
+            color: #D63031;
+            font-size: 1.15rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .alert-text {
+            color: #2D3436;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .alert-highlight {
+            color: #E84393;
+            font-weight: 800;
+            text-decoration: underline;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            border: 4px solid #FFF;
+        }
+
+        .section-header {
+            background: #6C5CE7;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+        }
+
+        .question-card {
+            background: #F8F9FA;
+            border: 2px solid #E9ECEF;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .question-num {
+            font-weight: 800;
+            color: #6C5CE7;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #2D3436;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .opt-btn {
+            background: #FFFFFF;
+            border: 2px solid #DFE6E9;
+            border-bottom: 6px solid #B2BEC3;
+            border-radius: 18px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2D3436;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s ease;
+            outline: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .opt-btn:hover:not([disabled]) {
+            transform: translateY(-2px);
+            background: #F1F2F6;
+            border-color: #74B9FF;
+        }
+
+        .opt-btn:active:not([disabled]) {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+
+        .opt-btn.correct {
+            background: #00D26A !important;
+            border-color: #00B85C !important;
+            border-bottom: 6px solid #00994D !important;
+            color: white !important;
+        }
+
+        .opt-btn.wrong {
+            background: #FF4757 !important;
+            border-color: #E84118 !important;
+            border-bottom: 6px solid #C23616 !important;
+            color: white !important;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .explanation-box {
+            display: none;
+            background: #F0F3FF;
+            border: 2px solid #A29BFE;
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 15px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-header {
+            font-weight: 800;
+            color: #6C5CE7;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .exp-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #2D3436;
+        }
+
+        .submit-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .submit-btn {
+            background: #00C9A7;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 900;
+            padding: 15px 40px;
+            border: none;
+            border-bottom: 6px solid #009981;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 20px rgba(0,201,167,0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            background: #00D8B3;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 30px;
+            max-width: 520px;
+            width: 100%;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 5px solid #6C5CE7;
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-score {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #6C5CE7;
+            margin: 15px 0;
+        }
+
+        .modal-msg {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #2D3436;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: #FF7675;
+            color: white;
+            border: none;
+            border-bottom: 4px solid #D63031;
+            padding: 10px 25px;
+            font-weight: 800;
+            border-radius: 15px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+        <header>
+            <div class="author-title">Giáo viên tạo: Ms Lê Hằng English</div>
+        </header>
+
+        <div class="alert-box">
+            <div class="alert-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</div>
+            <div class="alert-text">
+                Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+                Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+                <span class="alert-highlight">* Kéo tới đâu, làm tới đó! *</span>
+            </div>
+        </div>
+
+        <div id="quiz-body"></div>
+
+        <div class="submit-container">
+            <button class="submit-btn" onclick="calculateResult()">NỘP BÀI THI 🚀</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal-card">
+            <h2 style="color: #6C5CE7; font-weight: 900;">🎉 KẾT QUẢ BÀI THI 🎉</h2>
+            <div class="modal-score" id="modalScoreText">0 / 0</div>
+            <div class="modal-msg" id="modalMsgText">Lời nhận xét sẽ hiện ở đây...</div>
+            <button class="close-btn" onclick="closeModal()">Đóng / Xem lại bài</button>
+        </div>
+    </div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playDing() {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } catch(e){}
+        }
+
+        function playWrongSound() {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(200, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } catch(e){}
+        }
+
+        const questionsData = [
+            // Section I: Pronunciation
+            { 
+                id: 9, 
+                type: "mc", 
+                section: "I. PRONUNCIATION (PHÁT ÂM)", 
+                question: "9. Choose the word whose underlined part is pronounced differently from that of the others in the same group:", 
+                rawOptions: [
+                    {key:"A", text:"A. town", isCorrect:false}, 
+                    {key:"B", text:"B. crowd", isCorrect:false}, 
+                    {key:"C", text:"C. tower", isCorrect:false}, 
+                    {key:"D", text:"D. postcard", isCorrect:true}
+                ], 
+                explanation: "<b>Dịch nghĩa các từ:</b><br>- A. town: thị trấn.<br>- B. crowd: đám đông.<br>- C. tower: ngọn tháp.<br>- D. postcard: bưu thiếp.<br><b>Phân tích phát âm:</b><br>- Phần gạch chân 'ow' trong 'town', 'crowd', 'tower' đều phát âm là âm /au/ (au).<br>- Phần gạch chân 'o' trong 'postcard' phát âm là âm /əu/ (âu).<br><b>👉 Lý do chọn D:</b> Đáp án D có phần gạch chân phát âm khác hoàn toàn so với 3 đáp án còn lại." 
+            },
+            { 
+                id: 10, 
+                type: "mc", 
+                section: "I. PRONUNCIATION (PHÁT ÂM)", 
+                question: "10. Choose the word whose underlined part is pronounced differently from that of the others in the same group:", 
+                rawOptions: [
+                    {key:"A", text:"A. there", isCorrect:true}, 
+                    {key:"B", text:"B. think", isCorrect:false}, 
+                    {key:"C", text:"C. thank", isCorrect:false}, 
+                    {key:"D", text:"D. throw", isCorrect:false}
+                ], 
+                explanation: "<b>Dịch nghĩa các từ:</b><br>- A. there: ở đó.<br>- B. think: suy nghĩ.<br>- C. thank: cảm ơn.<br>- D. throw: ném, quăng.<br><b>Phân tích phát âm:</b><br>- Phần gạch chân 'th' trong 'there' được phát âm là âm hữu thanh /ð/ (đè lưỡi rung cổ họng).<br>- Phần gạch chân 'th' trong 'think', 'thank', 'throw' được phát âm là âm vô thanh /θ/ (thổi hơi qua kẽ răng).<br><b>👉 Lý do chọn A:</b> Đáp án A phát âm là âm hữu thanh /ð/, khác với các từ còn lại phát âm là âm vô thanh /θ/." 
+            },
+
+            // Section II: Sentence Completion
+            { 
+                id: 11, 
+                type: "mc", 
+                section: "II. MULTIPLE CHOICE (CHỌN ĐÁP ÁN ĐÚNG)", 
+                question: "11. When you go swimming, you should wear _________ to protect your eyes.", 
+                rawOptions: [
+                    {key:"A", text:"A. pedals", isCorrect:false}, 
+                    {key:"B", text:"B. shoes", isCorrect:false}, 
+                    {key:"C", text:"C. goggles", isCorrect:true}, 
+                    {key:"D", text:"D. clothes", isCorrect:false}
+                ], 
+                explanation: "<b>Dịch câu:</b> Khi đi bơi, bạn nên đeo kính bơi để bảo vệ mắt của mình.<br><b>Phân tích các đáp án:</b><br>- A. pedals (n): bàn đạp (xe đạp).<br>- B. shoes (n): đôi giày.<br>- C. goggles (n): kính bơi (Vật dụng đeo bảo vệ mắt khi đi bơi - protect eyes).<br>- D. clothes (n): quần áo.<br><b>👉 Lý do chọn C:</b> Vật dụng đeo để bảo vệ mắt khi bơi (swimming) là kính bơi (goggles)." 
+            },
+            { 
+                id: 12, 
+                type: "mc", 
+                section: "II. MULTIPLE CHOICE (CHỌN ĐÁP ÁN ĐÚNG)", 
+                question: "12. Duong: Last week I played table tennis with Duy, and I won for the first time.<br>Mai: ______________!", 
+                rawOptions: [
+                    {key:"A", text:"A. Ok", isCorrect:false}, 
+                    {key:"B", text:"B. Please", isCorrect:false}, 
+                    {key:"C", text:"C. Thank you", isCorrect:false}, 
+                    {key:"D", text:"D. Congratulations", isCorrect:true}
+                ], 
+                explanation: "<b>Dịch câu:</b> Dương: Tuần trước tớ đã chơi bóng bàn với Duy và tớ đã thắng lần đầu tiên. - Mai: Xin chúc mừng nhé!<br><b>Phân tích các đáp án:</b><br>- A. Ok: Được thôi.<br>- B. Please: Làm ơn.<br>- C. Thank you: Cảm ơn bạn.<br>- D. Congratulations: Xin chúc mừng!<br><b>👉 Lý do chọn D:</b> Khi người khác thông báo về một thành tích hay chiến thắng (I won for the first time), câu đáp lại lịch sự và phù hợp nhất là khen ngợi/chúc mừng (Congratulations)." 
+            },
+            { 
+                id: 13, 
+                type: "mc", 
+                section: "II. MULTIPLE CHOICE (CHỌN ĐÁP ÁN ĐÚNG)", 
+                question: "13. Nam is watching TV.<br>Mother: “_______ watch TV too much, Nam”", 
+                rawOptions: [
+                    {key:"A", text:"A. Not", isCorrect:false}, 
+                    {key:"B", text:"B. Don’t", isCorrect:true}, 
+                    {key:"C", text:"C. Do", isCorrect:false}, 
+                    {key:"D", text:"D. Did", isCorrect:false}
+                ], 
+                explanation: "<b>Dịch câu:</b> Nam đang xem tivi. Mẹ: \"Đừng xem tivi quá nhiều nhé Nam.\"<br><b>Phân tích các đáp án:</b><br>- A. Not: Không đứng đầu câu để làm câu lệnh.<br>- B. Don’t: Dùng trong câu mệnh lệnh phủ định (Don't + V-inf).<br>- C. Do: Khẳng định (Xem tivi quá nhiều -> Khuyên bảo không hợp lý).<br>- D. Did: Trợ động từ quá khứ.<br><b>👉 Lý do chọn B:</b> Cấu trúc câu mệnh lệnh nhắc nhở/cấm đoán ai đó không làm gì: 'Don't + động từ nguyên thể'." 
+            },
+            { 
+                id: 14, 
+                type: "mc", 
+                section: "II. MULTIPLE CHOICE (CHỌN ĐÁP ÁN ĐÚNG)", 
+                question: "14. My brother likes watching TV, ________ I like going out with my friends.", 
+                rawOptions: [
+                    {key:"A", text:"A. or", isCorrect:false}, 
+                    {key:"B", text:"B. so", isCorrect:false}, 
+                    {key:"C", text:"C. because", isCorrect:false}, 
+                    {key:"D", text:"D. but", isCorrect:true}
+                ], 
+                explanation: "<b>Dịch câu:</b> Anh trai tôi thích xem tivi, nhưng tôi thích đi ra ngoài với bạn bè.<br><b>Phân tích các đáp án:</b><br>- A. or: hoặc (Lựa chọn).<br>- B. so: cho nên (Kết quả).<br>- C. because: bởi vì (Lý do).<br>- D. but: nhưng (Nối hai mệnh đề có ý nghĩa trái ngược/đối lập nhau).<br><b>👉 Lý do chọn D:</b> Hai vế diễn tả hai sở thích trái ngược nhau (anh trai thích ở nhà xem TV, tôi thích đi ra ngoài) nên dùng liên từ đối lập 'but'." 
+            },
+            { 
+                id: 15, 
+                type: "mc", 
+                section: "II. MULTIPLE CHOICE (CHỌN ĐÁP ÁN ĐÚNG)", 
+                question: "15. Mai: __________ do children like cartoons?<br>Lan: Because they’re colourful and funny.", 
+                rawOptions: [
+                    {key:"A", text:"A. Why", isCorrect:true}, 
+                    {key:"B", text:"B. What", isCorrect:false}, 
+                    {key:"C", text:"C. Where", isCorrect:false}, 
+                    {key:"D", text:"D. When", isCorrect:false}
+                ], 
+                explanation: "<b>Dịch câu:</b> Mai: Tại sao trẻ em lại thích hoạt hình? - Lan: Bởi vì chúng nhiều màu sắc và vui nhộn.<br><b>Phân tích các đáp án:</b><br>- A. Why: Tại sao (Hỏi nguyên nhân, dùng trả lời bằng 'Because').<br>- B. What: Cái gì.<br>- C. Where: Ở đâu.<br>- D. When: Khi nào.<br><b>👉 Lý do chọn A:</b> Câu trả lời bắt đầu bằng từ chỉ nguyên nhân 'Because' (Bởi vì) nên câu hỏi bắt buộc dùng từ hỏi 'Why' (Tại sao)." 
+            },
+            { 
+                id: 16, 
+                type: "mc", 
+                section: "II. MULTIPLE CHOICE (CHỌN ĐÁP ÁN ĐÚNG)", 
+                question: "16. Oh no, these are my pencils. _________ are over there!", 
+                rawOptions: [
+                    {key:"A", text:"A. My", isCorrect:false}, 
+                    {key:"B", text:"B. Mine", isCorrect:false}, 
+                    {key:"C", text:"C. Your", isCorrect:false}, 
+                    {key:"D", text:"D. Yours", isCorrect:true}
+                ], 
+                explanation: "<b>Dịch câu:</b> Ồ không, đây là những chiếc bút chì của tớ. Những cái của cậu ở đằng kia cơ!<br><b>Phân tích các đáp án:</b><br>- A. My / C. Your: Tính từ sở hữu (Phải có danh từ đi đằng sau, ví dụ: your pencils).<br>- B. Mine: Đại từ sở hữu (Cái của tôi - Trùng lặp với 'my pencils' ở vế trước).<br>- D. Yours: Đại từ sở hữu (Cái của bạn = Your pencils - Đứng độc lập làm chủ ngữ).<br><b>👉 Lý do chọn D:</b> Cần một đại từ sở hữu đóng vai trò làm chủ ngữ thay thế cho cụm 'Your pencils' để tránh lặp từ." 
+            },
+            { 
+                id: 17, 
+                section: "II. MULTIPLE CHOICE (CHỌN ĐÁP ÁN ĐÚNG)", 
+                question: "17. Where are the children? They __________ in the yard.", 
+                rawOptions: [
+                    {key:"A", text:"A. play", isCorrect:false}, 
+                    {key:"B", text:"B. are playing", isCorrect:true}, 
+                    {key:"C", text:"C. is playing", isCorrect:false}, 
+                    {key:"D", text:"D. plays", isCorrect:false}
+                ], 
+                explanation: "<b>Dịch câu:</b> Bọn trẻ đang ở đâu? Chúng đang chơi ở ngoài sân.<br><b>Phân tích các đáp án:</b><br>- A. play / D. plays: Hiện tại đơn (Không diễn tả hành động đang diễn ra ngay lúc hỏi).<br>- B. are playing: Hiện tại tiếp diễn số nhiều.<br>- C. is playing: Sai To Be (Chủ ngữ They phải đi với are, không đi với is).<br><b>👉 Lý do chọn B:</b> Câu hỏi 'Where are the children?' yêu cầu trả lời hành động đang diễn ra ngay lúc nói -> Chia Hiện tại tiếp diễn ($S + am/is/are + V\text{-ing}$). Chủ ngữ 'They' đi với 'are playing'." 
+            },
+            { 
+                id: 18, 
+                type: "mc", 
+                section: "II. MULTIPLE CHOICE (CHỌN ĐÁP ÁN ĐÚNG)", 
+                question: "18. I ___________ tennis with his friends last Sunday afternoon.", 
+                rawOptions: [
+                    {key:"A", text:"A. played", isCorrect:true}, 
+                    {key:"B", text:"B. play", isCorrect:false}, 
+                    {key:"C", text:"C. will play", isCorrect:false}, 
+                    {key:"D", text:"D. am playing", isCorrect:false}
+                ], 
+                explanation: "<b>Dịch câu:</b> Tôi đã chơi quần vợt với bạn của anh ấy vào chiều Chủ nhật tuần trước.<br><b>Phân tích các đáp án:</b><br>- A. played: Động từ chia quá khứ đơn.<br>- B. play: Hiện tại đơn.<br>- C. will play: Tương lai đơn.<br>- D. am playing: Hiện tại tiếp diễn.<br><b>👉 Lý do chọn A:</b> Cụm từ 'last Sunday afternoon' (chiều Chủ nhật tuần trước) là dấu hiệu nhận biết của thì Quá khứ đơn -> Động từ 'play' thêm đuôi '-ed' thành 'played'." 
+            }
+        ];
+
+        function shuffleArray(array) {
+            let cur = array.slice();
+            for (let i = cur.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cur[i], cur[j]] = [cur[j], cur[i]];
+            }
+            return cur;
+        }
+
+        function renderQuiz() {
+            const quizBody = document.getElementById('quiz-body');
+            let html = '';
+            let currentSection = '';
+
+            questionsData.forEach((q, idx) => {
+                if (q.section !== currentSection) {
+                    currentSection = q.section;
+                    html += `<div class="section-card"><div class="section-header">📌 ${currentSection}</div>`;
+                }
+
+                html += `
+                    <div class="question-card" id="q-card-${q.id}">
+                        <div class="question-num">Câu ${q.id}:</div>
+                        <div class="question-text">${q.question}</div>
+                `;
+
+                const shuffledOpts = shuffleArray(q.rawOptions);
+                html += `<div class="options-grid" id="opt-container-${q.id}">`;
+                shuffledOpts.forEach(opt => {
+                    html += `
+                        <button class="opt-btn" 
+                                onclick="checkAnswer(${q.id}, ${opt.isCorrect}, this)" 
+                                data-correct="${opt.isCorrect}">
+                            ${opt.text}
+                        </button>
+                    `;
+                });
+                html += `</div>`;
+
+                html += `
+                        <div class="explanation-box" id="exp-${q.id}">
+                            <div class="exp-header">💡 GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG:</div>
+                            <div class="exp-content">${q.explanation}</div>
+                        </div>
+                    </div>
+                `;
+
+                if (idx === questionsData.length - 1 || questionsData[idx+1].section !== currentSection) {
+                    html += `</div>`;
+                }
+            });
+
+            quizBody.innerHTML = html;
+        }
+
+        let userScores = {};
+
+        function checkAnswer(qId, isCorrect, btnElement) {
+            const container = document.getElementById(`opt-container-${qId}`);
+            const buttons = container.querySelectorAll('.opt-btn');
+
+            buttons.forEach(btn => btn.setAttribute('disabled', 'true'));
+
+            if (isCorrect) {
+                btnElement.classList.add('correct');
+                playDing();
+                confetti({ particleCount: 35, spread: 60, origin: { y: 0.7 } });
+                userScores[qId] = true;
+            } else {
+                btnElement.classList.add('wrong');
+                playWrongSound();
+                userScores[qId] = false;
+
+                buttons.forEach(btn => {
+                    if (btn.getAttribute('data-correct') === 'true') {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            const expBox = document.getElementById(`exp-${qId}`);
+            expBox.style.display = 'block';
+        }
+
+        function calculateResult() {
+            const total = questionsData.length;
+            let correctCount = 0;
+
+            for (let qId in userScores) {
+                if (userScores[qId] === true) correctCount++;
+            }
+
+            const percentage = (correctCount / total) * 100;
+            const scoreText = `${correctCount} / ${total}`;
+            let msg = '';
+
+            if (percentage < 50) {
+                msg = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau! 💖";
+            } else if (percentage <= 80) {
+                msg = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau! 🌟";
+            } else {
+                msg = "Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha! 🎉🏆";
+            }
+
+            document.getElementById('modalScoreText').innerText = scoreText;
+            document.getElementById('modalMsgText').innerText = msg;
+            document.getElementById('resultModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').style.display = 'none';
+        }
+
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
